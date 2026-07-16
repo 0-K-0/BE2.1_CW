@@ -11,7 +11,8 @@
   },
   "dependencies": {
     "dotenv": "^17.4.2",
-    "mongodb": "^7.4.0",
+    "gitignore": "^0.7.0",
+    "mongodb": "^7.5.0",
     "mongoose": "^9.7.4"
   }
 }

@@ -1,35 +1,31 @@
 const { initializeDatabase } = require("./db/db.connect");
-const fs = require("fs");
 const Movie = require("./models/movie.model");
-const jsonData = fs.readFileSync("movies.json", "utf-8");
-const movies_Data = JSON.parse(jsonData);
 
-function seedData() {
-  try {
-    for (const moviesData of movies_Data) {
-      const newMove = new Movie({
-        title: moviesData.title,
-        releaseYear: moviesData.releaseYear,
-        genre: moviesData.genre,
-        director: moviesData.director,
-        actors: moviesData.actors,
-        language: moviesData.language,
-        country: moviesData.country,
-        rating: moviesData.rating,
-        plot: moviesData.plot,
-        awards: moviesData.awards,
-        posterUrl: moviesData.posterUrl,
-        trailerUrl: moviesData.trailerUrl,
-      });
-      newMove.save();
-    }
-  } catch (error) {
-    console.log("Error seeding the data", error);
+const newMovie={
+        title: "New Movie",
+    releaseYear: 2013,
+    genre: ["Action"],
+    director: "S. R. Rajamouli",
+    actors: [ "Anushka Shetty"],
+    language: "Hindi",
+    country: "India",
+    rating: 8.1,
+    plot: "A man embarks on a journey to rescue his mother from a tyrant.",
+    awards: "National Film Award",
+    posterUrl: "https://example.com/new-poster2.jpg",
+    trailerUrl: "https://example.com/new-trailer2.mp4"
   }
-}
-async function start() {
-  await initializeDatabase();
-  await seedData();
-}
 
-start();
+const  createMovie = async(newMovie)=>{
+  try{
+    const movie=new Movie(newMovie)
+    const saveMovie= await movie.save()
+    console.log('New Movie data',saveMovie)
+  }
+  catch(error){
+throw error  }
+}
+initializeDatabase()
+  .then(() => {
+    createMovie(newMovie);
+  })
